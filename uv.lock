@@ -1620,7 +1620,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/7a/04/41e204e0628c7a883
 
 [[package]]
 name = "pysteps-nwp-importers"
-version = "2.0.0rc1"
+version = "2.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "netcdf4" },
