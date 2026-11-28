@@ -41,7 +41,7 @@ dimensions (time, y, x). The metadata is stored as follows:
 
 import xarray as xr
 
-from pysteps_nwp_importers._utils import netcdf_to_pysteps_dataset
+from pysteps_nwp_importers._utils import xarray_to_pysteps_dataset
 
 
 def import_rmi_nwp(filename, **kwargs):
@@ -72,8 +72,8 @@ def import_rmi_nwp(filename, **kwargs):
     """
 
     varname = kwargs.get("varname", "precipitation")
-    with xr.open_dataset(filename) as ds:
-        return netcdf_to_pysteps_dataset(
+    with xr.open_dataset(filename, engine="netcdf4") as ds:
+        return xarray_to_pysteps_dataset(
             ds,
             varname,
             kwargs.get("varname_time", "time"),

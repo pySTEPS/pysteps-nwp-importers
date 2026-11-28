@@ -79,7 +79,7 @@ def get_timestep_seconds(times):
     return int(steps[0] / np.timedelta64(1, "s"))
 
 
-def netcdf_to_pysteps_dataset(
+def xarray_to_pysteps_dataset(
     ds,
     varname,
     varname_time,
@@ -89,8 +89,8 @@ def netcdf_to_pysteps_dataset(
     clip_negative=False,
 ):
     """
-    Convert the precipitation variable of a NetCDF dataset on a regular grid
-    into a pysteps dataset.
+    Convert the precipitation variable of an xarray dataset on a regular grid
+    (for example read from a NetCDF file) into a pysteps dataset.
 
     Parameters
     ----------

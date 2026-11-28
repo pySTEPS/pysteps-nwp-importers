@@ -444,5 +444,5 @@ def _read_grid_file(grid_file_path):
     lon, lat: np.ndarray
         Longitude and latitude (in degrees) of the triangle centers
     """
-    with xr.open_dataset(grid_file_path) as ds:
+    with xr.open_dataset(grid_file_path, engine="netcdf4") as ds:
         return np.rad2deg(ds["clon"].values), np.rad2deg(ds["clat"].values)
