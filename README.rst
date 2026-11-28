@@ -1,7 +1,7 @@
 pysteps-nwp-importers
 =====================
 
-Pysteps plugin to import a variety of NWP rainfall forecasts. This plugin was created with Cookiecutter and makes the NWP importers findable for the Pysteps importer functionality after installation.
+Pysteps plugin to import a variety of NWP rainfall forecasts. This plugin was created for pysteps 1.x with Cookiecutter, and has since been converted to the xarray data model of pysteps 2.x. It makes the NWP importers findable for the Pysteps importer functionality after installation.
 
 
 License
