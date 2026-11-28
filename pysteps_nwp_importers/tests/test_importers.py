@@ -209,7 +209,7 @@ class Test_Importer:
 
 
 def _destination_dataset():
-    """Dataset on a 10 km version of the DWD radar composite grid."""
+    """Dataset on a 10 km resolution version of the DWD radar composite grid."""
     metadata = {
         "projection": (
             "+proj=stere +lat_0=90 +lat_ts=60 +lon_0=10 +a=6378137 "
