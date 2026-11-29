@@ -57,6 +57,7 @@ source-exclude = ["pysteps_nwp_importers/tests/data"]
 #########################################################################################
 
 [tool.bandit]
+assert_used = { skips = ["*/test_*.py"] }
 exclude_dirs = [
     ".venv",
     "dist",
