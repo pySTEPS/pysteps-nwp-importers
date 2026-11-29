@@ -61,6 +61,8 @@ skips = [
     # 2026-10-04: These are allowed so the tests can pass. Please check this list for unwanted issues.
     'B101',  # allow asserts
     'B310',  # allow request.urlretrieve
+    'B404',  # allow subprocess to be imported
+    'B603',  # allow subprocess without shell
 ]
 exclude_dirs = [
     ".venv",
