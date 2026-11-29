@@ -164,9 +164,9 @@ def import_dwd_nwp(filename, **kwargs):
     # Check whether each ensemble member has the same number of forecast times
     # Currently, only the number is compared and not the individual forecast times
     # themselves.
-    assert len(valid_times) / len(ens_numbers) == len(
-        np.unique(valid_times)
-    ), "No. of time stamps not equal between ensemble members."
+    assert len(valid_times) / len(ens_numbers) == len(np.unique(valid_times)), (
+        "No. of time stamps not equal between ensemble members."
+    )
     valid_times = np.unique(valid_times)
 
     # Get the temporal resolution
