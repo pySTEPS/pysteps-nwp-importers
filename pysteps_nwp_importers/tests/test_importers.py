@@ -527,8 +527,10 @@ class Test_Importer:
 
         for attr_name, expected_value in expected_metadata.items():
             obtained_value = obtained_metadata[attr_name]
-            if isinstance(expected_value, str):
+            if isinstance(expected_value, str) or expected_value is None:
                 assert obtained_value == expected_value
+            elif np.issubdtype(np.asarray(expected_value).dtype, np.datetime64):
+                np.testing.assert_array_equal(obtained_value, expected_value)
             else:
                 assert obtained_value == pytest.approx(
                     expected_value, rel=TOLERANCE[attr_name], abs=TOLERANCE[attr_name]
