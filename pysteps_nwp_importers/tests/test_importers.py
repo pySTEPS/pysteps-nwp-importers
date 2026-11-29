@@ -1,16 +1,16 @@
-from collections import namedtuple, defaultdict
+import datetime
+import os
+from collections import defaultdict, namedtuple
 from pathlib import Path
 
-import os
-import datetime
 import numpy as np
 import pysteps
 import pytest
 
 from pysteps_nwp_importers.importer_bom_nwp import import_bom_nwp
+from pysteps_nwp_importers.importer_dwd_nwp import import_dwd_nwp, unstructured2regular
 from pysteps_nwp_importers.importer_knmi_nwp import import_knmi_nwp
 from pysteps_nwp_importers.importer_rmi_nwp import import_rmi_nwp
-from pysteps_nwp_importers.importer_dwd_nwp import import_dwd_nwp, unstructured2regular
 from pysteps_nwp_importers.tests.download_test_data import download_test_data
 
 pytest.importorskip("netCDF4")
