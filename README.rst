@@ -23,14 +23,22 @@ NWP rainfall forecast importer using pysteps utilities. This plugin currently pr
 Installation
 ============
 
-The latest development version of pysteps_nwp_importers can be installed using
+The latest stable version of pysteps_nwp_importers can be installed using
 pip by running in a terminal::
 
-    pip install git+https://github.com/pySTEPS/pysteps-nwp-importers@v1.x
+    pip install "pysteps-nwp-importers==1.*"
+
+or, using uv_ (faster)::
+
+    uv pip install "pysteps-nwp-importers==1.*"
+
+If you want to install and add the dependency to your current uv_ project (recommended), run::
+
+    uv add "pysteps-nwp-importers==1.*"
 
 The DWD importer also needs pygrib, which is installed with the ``pygrib`` extra::
 
-    pip install "pysteps-nwp-importers[pygrib] @ git+https://github.com/pySTEPS/pysteps-nwp-importers"
+    uv pip install "pysteps-nwp-importers[pygrib]==1.*"
 
 Test the plugin
 ===============

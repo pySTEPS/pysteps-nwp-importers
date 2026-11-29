@@ -46,11 +46,6 @@ dev = [
     "pytest-cov",
     "ruff",
 ]
-docs = [
-    "numpydoc",
-    "sphinx",
-    "sphinx-rtd-theme",
-]
 
 [tool.uv.build-backend]
 module-root = ""
