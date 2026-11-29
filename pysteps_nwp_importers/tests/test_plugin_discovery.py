@@ -1,7 +1,6 @@
 import pytest
 from pysteps.io import interface
 
-
 new_importers = [
     "import_bom_nwp",
     "import_knmi_nwp",

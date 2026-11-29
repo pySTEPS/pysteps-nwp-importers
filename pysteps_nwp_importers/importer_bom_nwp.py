@@ -54,7 +54,6 @@ The metadata contains the following key-value pairs:
 """
 
 import numpy as np
-
 import xarray as xr
 
 from pysteps_nwp_importers.exceptions import MissingOptionalDependency
