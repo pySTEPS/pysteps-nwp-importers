@@ -40,7 +40,7 @@ import_dwd_nwp = "pysteps_nwp_importers.importer_dwd_nwp:import_dwd_nwp"
 
 [dependency-groups]
 dev = [
-    "bandit",
+    "bandit[sarif]",
     "pre-commit",
     "pytest",
     "pytest-cov",
