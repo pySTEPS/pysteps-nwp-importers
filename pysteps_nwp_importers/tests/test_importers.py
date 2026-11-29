@@ -478,28 +478,28 @@ def test_utils_unstructured2regular(array_src, metadata_src, metadata_dst):
     )
 
     # The tests
-    assert (
-        array_rprj.shape[0] == array_src.shape[0]
-    ), "Time dimension has not the same length as source"
-    assert (
-        array_rprj.shape[1] == array_src.shape[1]
-    ), "Ensemble member dimension has not the same length as source"
-    assert (
-        metadata_rprj["x1"] == metadata_dst["x1"]
-    ), "x-value lower left corner is not equal to radar composite"
-    assert (
-        metadata_rprj["x2"] == metadata_dst["x2"]
-    ), "x-value upper right corner is not equal to radar composite"
-    assert (
-        metadata_rprj["y1"] == metadata_dst["y1"]
-    ), "y-value lower left corner is not equal to radar composite"
-    assert (
-        metadata_rprj["y2"] == metadata_dst["y2"]
-    ), "y-value upper right corner is not equal to radar composite"
+    assert array_rprj.shape[0] == array_src.shape[0], (
+        "Time dimension has not the same length as source"
+    )
+    assert array_rprj.shape[1] == array_src.shape[1], (
+        "Ensemble member dimension has not the same length as source"
+    )
+    assert metadata_rprj["x1"] == metadata_dst["x1"], (
+        "x-value lower left corner is not equal to radar composite"
+    )
+    assert metadata_rprj["x2"] == metadata_dst["x2"], (
+        "x-value upper right corner is not equal to radar composite"
+    )
+    assert metadata_rprj["y1"] == metadata_dst["y1"], (
+        "y-value lower left corner is not equal to radar composite"
+    )
+    assert metadata_rprj["y2"] == metadata_dst["y2"], (
+        "y-value upper right corner is not equal to radar composite"
+    )
 
-    assert (
-        metadata_rprj["projection"] == metadata_dst["projection"]
-    ), "projection is different than destination projection"
+    assert metadata_rprj["projection"] == metadata_dst["projection"], (
+        "projection is different than destination projection"
+    )
 
 
 @pytest.fixture(
