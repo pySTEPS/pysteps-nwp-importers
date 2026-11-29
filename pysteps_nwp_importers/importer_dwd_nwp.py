@@ -127,7 +127,7 @@ def import_dwd_nwp(filename, **kwargs):
     try:
         grib_file = pygrib.open(filename)
     except Exception as e:
-        raise IOError("File could not be opened, because of: " f"{e}")
+        raise IOError(f"File could not be opened, because of: {e}")
 
     # Read complete grib file
     grib_msgs = grib_file.read()
@@ -142,9 +142,9 @@ def import_dwd_nwp(filename, **kwargs):
         raise IOError("File does not contain the desired precipitation variable")
 
     # Raise error if file contains more than one variable
-    assert (
-        len(data_varnames) == 1
-    ), "File should contain only one precipitation variable."
+    assert len(data_varnames) == 1, (
+        "File should contain only one precipitation variable."
+    )
 
     # Check the initialization time
     reference_time = np.unique([grib_msg.analDate for grib_msg in grib_msgs])

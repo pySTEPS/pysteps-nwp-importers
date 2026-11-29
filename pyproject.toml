@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build>=0.12.21,<0.13"]
+requires = ["uv_build>=0.12.21,<0.14"]
 build-backend = "uv_build"
 
 [project]
@@ -39,16 +39,48 @@ import_dwd_nwp = "pysteps_nwp_importers.importer_dwd_nwp:import_dwd_nwp"
 
 [dependency-groups]
 dev = [
+    "bandit[sarif]",
     "pre-commit",
     "pytest",
-]
-docs = [
-    "numpydoc",
-    "sphinx",
-    "sphinx-rtd-theme",
+    "pytest-cov",
+    "ruff",
 ]
 
 [tool.uv.build-backend]
 module-root = ""
 # Test data downloaded by the tests
 source-exclude = ["pysteps_nwp_importers/tests/data"]
+
+#########################################################################################
+# Style checking
+#########################################################################################
+
+[tool.bandit]
+assert_used = { skips = ["*/test_*.py"] }
+skips = [
+    # 2026-10-04: These are allowed so the tests can pass. Please check this list for unwanted issues.
+    'B101',  # allow asserts
+    'B310',  # allow request.urlretrieve
+]
+exclude_dirs = [
+    ".venv",
+    "dist",
+    "pysteps/tests"
+]
+
+[tool.ruff]
+line-length = 88
+# In addition to the standard set of exclusions, omit build and dist
+extend-exclude = [
+    "*build",
+    "*dist",
+]
+
+[tool.ruff.lint]
+select = [
+    "I",  # sort imports!
+]
+
+[tool.ruff.format]
+# Use `\n` line endings for all files
+line-ending = "lf"

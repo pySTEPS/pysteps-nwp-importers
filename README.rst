@@ -61,20 +61,20 @@ The plugin requires pysteps 2.0 (2.0.0rc3 or later) and is packaged and managed 
 To add the latest development version of pysteps_nwp_importers to a uv project,
 run in a terminal::
 
-    uv add git+https://github.com/pySTEPS/pysteps-nwp-importers
+    uv add pysteps-nwp-importers
 
 or, to install it into an existing environment without modifying a project::
 
-    uv pip install git+https://github.com/pySTEPS/pysteps-nwp-importers
+    uv pip install pysteps-nwp-importers
 
 The DWD importer also needs pygrib, which is an optional dependency, installed
 with the ``pygrib`` extra::
 
-    uv add "pysteps-nwp-importers[pygrib] @ git+https://github.com/pySTEPS/pysteps-nwp-importers"
+    uv add "pysteps-nwp-importers[pygrib]"
 
 or, with ``uv pip``::
 
-    uv pip install "pysteps-nwp-importers[pygrib] @ git+https://github.com/pySTEPS/pysteps-nwp-importers"
+    uv pip install "pysteps-nwp-importers[pygrib]"
 
 pygrib has no Windows wheels on PyPI, so on Windows the ``pygrib`` extra installs
 nothing; the other importers work without it.
@@ -99,7 +99,7 @@ The tests download their data from pysteps-data on the first run.
 Credits
 =======
 
-This package was created with Cookiecutter_ and the `cookiecutter-pysteps-plugin`_ project template. 
+This package was created with Cookiecutter_ and the `cookiecutter-pysteps-plugin`_ project template.
 The `cookiecutter-pysteps-plugin`_ template was adapted from the cookiecutter-pypackage_
 template.
 
