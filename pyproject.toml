@@ -24,6 +24,7 @@ dependencies = [
     "numpy",
     "pysteps<2.0.0",
     "scipy",
+    "pyproj",
     "xarray",
 ]
 
