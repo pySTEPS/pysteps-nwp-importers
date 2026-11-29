@@ -22,7 +22,7 @@ dependencies = [
     "dask",
     "netCDF4",
     "numpy",
-    "pysteps>=2.0.0rc1",
+    "pysteps<2.0.0",
     "scipy",
     "xarray",
 ]
@@ -85,9 +85,3 @@ line-ending = "lf"
 module-root = ""
 # Test data downloaded by the tests
 source-exclude = ["pysteps_nwp_importers/tests/data"]
-
-[tool.uv.sources]
-# Temporary: the pysteps 2.0.0rc1 sdist on PyPI ships no Python modules.
-# Remove once a working pysteps 2 is on PyPI. Until then, uv projects that
-# depend on this plugin can't use their own pysteps (e.g. pysteps' docs).
-pysteps = { git = "https://github.com/pySTEPS/pysteps", branch = "main" }
