@@ -51,6 +51,11 @@ docs = [
     "sphinx-rtd-theme",
 ]
 
+[tool.uv.build-backend]
+module-root = ""
+# Test data downloaded by the tests
+source-exclude = ["pysteps_nwp_importers/tests/data"]
+
 #########################################################################################
 # Style checking
 #########################################################################################
@@ -80,8 +85,3 @@ select = [
 [tool.ruff.format]
 # Use `\n` line endings for all files
 line-ending = "lf"
-
-[tool.uv.build-backend]
-module-root = ""
-# Test data downloaded by the tests
-source-exclude = ["pysteps_nwp_importers/tests/data"]
