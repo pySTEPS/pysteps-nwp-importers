@@ -39,14 +39,47 @@ import_dwd_nwp = "pysteps_nwp_importers.importer_dwd_nwp:import_dwd_nwp"
 
 [dependency-groups]
 dev = [
+    "bandit",
     "pre-commit",
     "pytest",
+    "pytest-cov",
+    "ruff",
 ]
 docs = [
     "numpydoc",
     "sphinx",
     "sphinx-rtd-theme",
 ]
+
+#########################################################################################
+# Style checking
+#########################################################################################
+
+[tool.bandit]
+assert_used = { skips = ["*/test_*.py"] }
+skips = []
+exclude_dirs = [
+    ".venv",
+    "dist",
+    "pysteps/tests"
+]
+
+[tool.ruff]
+line-length = 88
+# In addition to the standard set of exclusions, omit build and dist
+extend-exclude = [
+    "*build",
+    "*dist",
+]
+
+[tool.ruff.lint]
+select = [
+    "I",  # sort imports!
+]
+
+[tool.ruff.format]
+# Use `\n` line endings for all files
+line-ending = "lf"
 
 [tool.uv.build-backend]
 module-root = ""
