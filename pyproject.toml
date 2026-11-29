@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "pysteps-nwp-importers"
-version = "0.1"
+version = "1.1.0"
 description = "Pysteps plugin to import a variety of NWP rainfall forecasts"
 readme = "README.rst"
 license = "BSD-3-Clause"
