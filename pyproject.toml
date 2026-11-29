@@ -1,0 +1,92 @@
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "pysteps-nwp-importers"
+version = "1.1.0"
+description = "Pysteps plugin to import a variety of NWP rainfall forecasts"
+readme = "README.rst"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "pySTEPS developers" }]
+keywords = ["pysteps_nwp_importers", "pysteps", "plugin", "importer"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "dask",
+    "netCDF4",
+    "numpy",
+    "pysteps<2.0.0",
+    "scipy",
+    "pyproj",
+    "xarray",
+]
+
+[project.optional-dependencies]
+# Needed by the DWD importer. pygrib has no Windows wheels.
+pygrib = ["pygrib; sys_platform != 'win32'"]
+
+[project.entry-points."pysteps.plugins.importers"]
+import_knmi_nwp = "pysteps_nwp_importers.importer_knmi_nwp:import_knmi_nwp"
+import_bom_nwp = "pysteps_nwp_importers.importer_bom_nwp:import_bom_nwp"
+import_rmi_nwp = "pysteps_nwp_importers.importer_rmi_nwp:import_rmi_nwp"
+import_dwd_nwp = "pysteps_nwp_importers.importer_dwd_nwp:import_dwd_nwp"
+
+[dependency-groups]
+dev = [
+    "bandit[sarif]",
+    "pre-commit",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+]
+docs = [
+    "numpydoc",
+    "sphinx",
+    "sphinx-rtd-theme",
+]
+
+[tool.uv.build-backend]
+module-root = ""
+# Test data downloaded by the tests
+source-exclude = ["pysteps_nwp_importers/tests/data"]
+
+#########################################################################################
+# Style checking
+#########################################################################################
+
+[tool.bandit]
+assert_used = { skips = ["*/test_*.py"] }
+skips = [
+    # 2026-10-04: These are allowed so the tests can pass. Please check this list for unwanted issues.
+    'B101',  # allow asserts
+    'B310',  # allow request.urlretrieve
+]
+exclude_dirs = [
+    ".venv",
+    "dist",
+    "pysteps/tests"
+]
+
+[tool.ruff]
+line-length = 88
+# In addition to the standard set of exclusions, omit build and dist
+extend-exclude = [
+    "*build",
+    "*dist",
+]
+
+[tool.ruff.lint]
+select = [
+    "I",  # sort imports!
+]
+
+[tool.ruff.format]
+# Use `\n` line endings for all files
+line-ending = "lf"

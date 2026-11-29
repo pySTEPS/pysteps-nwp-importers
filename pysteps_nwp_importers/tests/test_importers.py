@@ -1,16 +1,16 @@
-from collections import namedtuple, defaultdict
+import datetime
+import os
+from collections import defaultdict, namedtuple
 from pathlib import Path
 
-import os
-import datetime
 import numpy as np
 import pysteps
 import pytest
 
 from pysteps_nwp_importers.importer_bom_nwp import import_bom_nwp
+from pysteps_nwp_importers.importer_dwd_nwp import import_dwd_nwp, unstructured2regular
 from pysteps_nwp_importers.importer_knmi_nwp import import_knmi_nwp
 from pysteps_nwp_importers.importer_rmi_nwp import import_rmi_nwp
-from pysteps_nwp_importers.importer_dwd_nwp import import_dwd_nwp, unstructured2regular
 from pysteps_nwp_importers.tests.download_test_data import download_test_data
 
 pytest.importorskip("netCDF4")
@@ -478,28 +478,28 @@ def test_utils_unstructured2regular(array_src, metadata_src, metadata_dst):
     )
 
     # The tests
-    assert (
-        array_rprj.shape[0] == array_src.shape[0]
-    ), "Time dimension has not the same length as source"
-    assert (
-        array_rprj.shape[1] == array_src.shape[1]
-    ), "Ensemble member dimension has not the same length as source"
-    assert (
-        metadata_rprj["x1"] == metadata_dst["x1"]
-    ), "x-value lower left corner is not equal to radar composite"
-    assert (
-        metadata_rprj["x2"] == metadata_dst["x2"]
-    ), "x-value upper right corner is not equal to radar composite"
-    assert (
-        metadata_rprj["y1"] == metadata_dst["y1"]
-    ), "y-value lower left corner is not equal to radar composite"
-    assert (
-        metadata_rprj["y2"] == metadata_dst["y2"]
-    ), "y-value upper right corner is not equal to radar composite"
+    assert array_rprj.shape[0] == array_src.shape[0], (
+        "Time dimension has not the same length as source"
+    )
+    assert array_rprj.shape[1] == array_src.shape[1], (
+        "Ensemble member dimension has not the same length as source"
+    )
+    assert metadata_rprj["x1"] == metadata_dst["x1"], (
+        "x-value lower left corner is not equal to radar composite"
+    )
+    assert metadata_rprj["x2"] == metadata_dst["x2"], (
+        "x-value upper right corner is not equal to radar composite"
+    )
+    assert metadata_rprj["y1"] == metadata_dst["y1"], (
+        "y-value lower left corner is not equal to radar composite"
+    )
+    assert metadata_rprj["y2"] == metadata_dst["y2"], (
+        "y-value upper right corner is not equal to radar composite"
+    )
 
-    assert (
-        metadata_rprj["projection"] == metadata_dst["projection"]
-    ), "projection is different than destination projection"
+    assert metadata_rprj["projection"] == metadata_dst["projection"], (
+        "projection is different than destination projection"
+    )
 
 
 @pytest.fixture(
@@ -527,8 +527,10 @@ class Test_Importer:
 
         for attr_name, expected_value in expected_metadata.items():
             obtained_value = obtained_metadata[attr_name]
-            if isinstance(expected_value, str):
+            if isinstance(expected_value, str) or expected_value is None:
                 assert obtained_value == expected_value
+            elif np.issubdtype(np.asarray(expected_value).dtype, np.datetime64):
+                np.testing.assert_array_equal(obtained_value, expected_value)
             else:
                 assert obtained_value == pytest.approx(
                     expected_value, rel=TOLERANCE[attr_name], abs=TOLERANCE[attr_name]
