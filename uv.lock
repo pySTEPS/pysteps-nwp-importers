@@ -1886,7 +1886,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/cf/74/68516a72149f9d82b
 
 [[package]]
 name = "pysteps-nwp-importers"
-version = "1.1.0"
+version = "1.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "dask" },
