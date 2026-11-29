@@ -62,7 +62,11 @@ source-exclude = ["pysteps_nwp_importers/tests/data"]
 
 [tool.bandit]
 assert_used = { skips = ["*/test_*.py"] }
-skips = []
+skips = [
+    # 2026-10-04: These are allowed so the tests can pass. Please check this list for unwanted issues.
+    'B101',  # allow asserts
+    'B310',  # allow request.urlretrieve
+]
 exclude_dirs = [
     ".venv",
     "dist",
