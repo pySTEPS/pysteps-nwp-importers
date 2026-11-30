@@ -152,21 +152,21 @@ def xarray_to_pysteps_dataset(
 def time_coordinate(times, timestep):
     """
     Build a time coordinate following the conventions of pysteps.
-
+    
     Parameters
     ----------
     times: array-like
         Array of NWP forecast timestamps as datetime objects
     timestep: int
         Time between to consecutive forecast times in seconds
-
-    Returns
+    
+    Returns 
     -------
     tuple: (
         list: dimensions,
         array-like: data as datetime64-objects array,
         dict: time coordinate attributs,
-    )    
+    )
     """
     times = np.asarray(times, dtype="datetime64[ns]")
     startdate = _to_datetime(times[0])
