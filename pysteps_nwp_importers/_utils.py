@@ -162,11 +162,11 @@ def time_coordinate(times, timestep):
     
     Returns 
     -------
-    tuple: (
-        list: dimensions,
-        array-like: data as datetime64-objects array,
-        dict: time coordinate attributs,
-    )
+    output: tuple
+        The info the build the xarray.Dataset time coordinate
+        (d: list, t: array-like, a: dict)
+        with
+        d - dimensions, t - datetime64-objects array, a - time coordinate attributs
     """
     times = np.asarray(times, dtype="datetime64[ns]")
     startdate = _to_datetime(times[0])
@@ -176,7 +176,7 @@ def time_coordinate(times, timestep):
         {
             **TIME_ATTRS,
             "stepsize": timestep,
-            # "units": f"seconds since {startdate:%Y-%m-%d %H:%M:%S}"
+            "units": f"seconds since {startdate:%Y-%m-%d %H:%M:%S}"
         },
     )
 
