@@ -162,12 +162,11 @@ def time_coordinate(times, timestep):
 
     Returns
     -------
-    output: tuple(
+    tuple: (
         list: dimensions,
         array-like: data as datetime64-objects array,
         dict: time coordinate attributs,
-    )
-        
+    )    
     """
     times = np.asarray(times, dtype="datetime64[ns]")
     startdate = _to_datetime(times[0])
