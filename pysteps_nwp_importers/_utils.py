@@ -152,32 +152,28 @@ def xarray_to_pysteps_dataset(
 def time_coordinate(times, timestep):
     """
     Build a time coordinate following the conventions of pysteps.
-    
+
     Parameters
     ----------
     times: array-like
         Array of NWP forecast timestamps as datetime objects
     timestep: int
-        Time between to consecutive forecast times in seconds
-    
-    Returns 
+        Time between two consecutive forecast times in seconds
+
+    Returns
     -------
-    output: tuple
-        The info the build the xarray.Dataset time coordinate
-        (d: list, t: array-like, a: dict)
-        with
-        d - dimensions, t - datetime64-objects array, a - time coordinate attributs
+    time: xarray.Variable
+        Time coordinate with the datetime64 values of `times`. The units are
+        set in the encoding, not in the attributes, because they only apply
+        when the dataset is written to a file (e.g. netCDF).
     """
     times = np.asarray(times, dtype="datetime64[ns]")
     startdate = _to_datetime(times[0])
-    return (
+    return xr.Variable(
         ["time"],
         times,
-        {
-            **TIME_ATTRS,
-            "stepsize": timestep,
-            "units": f"seconds since {startdate:%Y-%m-%d %H:%M:%S}"
-        },
+        attrs={**TIME_ATTRS, "stepsize": timestep},
+        encoding={"units": f"seconds since {startdate:%Y-%m-%d %H:%M:%S}"},
     )
 
 
