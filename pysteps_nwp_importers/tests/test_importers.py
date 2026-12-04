@@ -339,9 +339,11 @@ def test_unstructured2regular_all_variables_and_scalar_coordinates():
         forecast_reference_time=dataset_dst["time"].values[0]
     ).isel(time=0)
 
+    dataset_src = dataset_src.assign_coords(cell=np.arange(lon.size))
     dataset_rprj = unstructured2regular(dataset_src, dataset_dst)
 
     assert "cell" not in dataset_rprj.dims
+    assert "cell" not in dataset_rprj.coords
     for coord in ("x", "y"):
         np.testing.assert_array_equal(
             dataset_rprj[coord].values, dataset_dst[coord].values
