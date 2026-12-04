@@ -4,9 +4,11 @@ from pathlib import Path
 import numpy as np
 import pyproj
 import pytest
+import xarray as xr
 from pysteps.utils import conversion
 from pysteps.xarray_helpers import convert_input_to_xarray_dataset
 
+from pysteps_nwp_importers._utils import to_pysteps_unstructured_dataset
 from pysteps_nwp_importers.importer_bom_nwp import import_bom_nwp
 from pysteps_nwp_importers.importer_dwd_nwp import import_dwd_nwp, unstructured2regular
 from pysteps_nwp_importers.importer_knmi_nwp import import_knmi_nwp
@@ -208,8 +210,11 @@ class Test_Importer:
         subset.to_netcdf(tmp_path / "dataset.nc")
 
 
-def _destination_dataset():
-    """Dataset on a 10 km resolution version of the DWD radar composite grid."""
+def _destination_dataset(shape=(120, 110)):
+    """
+    Dataset on the domain of the DWD radar composite, by default at a 10 km
+    resolution.
+    """
     metadata = {
         "projection": (
             "+proj=stere +lat_0=90 +lat_ts=60 +lon_0=10 +a=6378137 "
@@ -229,7 +234,7 @@ def _destination_dataset():
         "threshold": 0.12,
     }
     return convert_input_to_xarray_dataset(
-        np.zeros((1, 120, 110)),
+        np.zeros((1, *shape)),
         None,
         metadata,
         startdate=datetime(2025, 6, 4, 17, 0),
@@ -285,3 +290,80 @@ def test_unstructured2regular_requires_unstructured_source():
     dataset_dst = _destination_dataset()
     with pytest.raises(ValueError, match="unstructured grid"):
         unstructured2regular(dataset_dst, dataset_dst)
+
+
+def test_unstructured2regular_all_variables_and_scalar_coordinates():
+    """
+    Variables other than precipitation are reprojected too, and scalar
+    coordinates of the destination are not copied. Ported from the tests written
+    by FelixE91 for pysteps (pySTEPS/pysteps#662).
+    """
+    rng = np.random.default_rng(42)
+
+    dataset_dst = _destination_dataset(shape=(8, 10))
+    projection = dataset_dst.attrs["projection"]
+    grid_mapping = dataset_dst[dataset_dst.attrs["precip_var"]].attrs["grid_mapping"]
+
+    # Source grid cells scattered around the centres of the destination grid cells
+    x_dst, y_dst = np.meshgrid(dataset_dst["x"].values, dataset_dst["y"].values)
+    xstep = dataset_dst["x"].attrs["stepsize"]
+    ystep = dataset_dst["y"].attrs["stepsize"]
+    lon, lat = pyproj.Proj(projection)(
+        x_dst.ravel() + rng.uniform(-0.4, 0.4, x_dst.size) * xstep,
+        y_dst.ravel() + rng.uniform(-0.4, 0.4, y_dst.size) * ystep,
+        inverse=True,
+    )
+    times = _times("2025-06-04T17:00", "2025-06-04T17:15", 5)
+    dataset_src = to_pysteps_unstructured_dataset(
+        rng.random((3, times.size, lon.size)),
+        lon,
+        lat,
+        times,
+        [1, 2, 3],
+        dict(unit="mm", projection=projection, institution="test"),
+    )
+    precip_var = dataset_src.attrs["precip_var"]
+    # A second variable on the unstructured grid, e.g. a quality field, and grid
+    # mapping references to the source grid
+    dataset_src["quality"] = xr.DataArray(
+        rng.random(dataset_src[precip_var].shape),
+        dims=dataset_src[precip_var].dims,
+        attrs={"units": "1"},
+    )
+    for name in (precip_var, "quality"):
+        dataset_src[name].attrs["grid_mapping"] = "source_grid"
+
+    # Scalar coordinates of the destination, as found in a single radar field or
+    # in a forecast, must not be copied
+    dataset_dst = dataset_dst.assign_coords(
+        forecast_reference_time=dataset_dst["time"].values[0]
+    ).isel(time=0)
+
+    dataset_src = dataset_src.assign_coords(cell=np.arange(lon.size))
+    dataset_rprj = unstructured2regular(dataset_src, dataset_dst)
+
+    assert "cell" not in dataset_rprj.dims
+    assert "cell" not in dataset_rprj.coords
+    for coord in ("x", "y"):
+        np.testing.assert_array_equal(
+            dataset_rprj[coord].values, dataset_dst[coord].values
+        )
+        assert dataset_rprj[coord].attrs == dataset_dst[coord].attrs
+    assert dataset_rprj.attrs["projection"] == projection
+    assert dataset_rprj["time"].dims == ("time",)
+    np.testing.assert_array_equal(dataset_rprj["time"].values, times)
+    assert "forecast_reference_time" not in dataset_rprj.coords
+    assert grid_mapping in dataset_rprj.coords
+
+    # Every destination grid cell gets the value of the nearest source grid cell
+    x_src, y_src = pyproj.Proj(projection)(lon, lat)
+    nearest = np.argmin(
+        (x_src - x_dst.ravel()[:, None]) ** 2 + (y_src - y_dst.ravel()[:, None]) ** 2,
+        axis=1,
+    ).reshape(x_dst.shape)
+    for name in (precip_var, "quality"):
+        assert dataset_rprj[name].dims == ("ens_number", "time", "y", "x")
+        assert dataset_rprj[name].attrs["grid_mapping"] == grid_mapping
+        np.testing.assert_array_equal(
+            dataset_rprj[name].values, dataset_src[name].values[..., nearest]
+        )

@@ -245,13 +245,14 @@ def unstructured2regular(dataset_src, dataset_dst):
     Returns
     -------
     dataset: xarray.Dataset
-        Dataset following the pysteps data model, with the precipitation variable
-        of `dataset_src` reprojected onto the grid of `dataset_dst`. The
-        precipitation variable has the dimensions of `dataset_src`, with the
-        "cell" dimension replaced by (y, x), e.g. (ens_number, time, y, x). The
-        spatial coordinates and the projection are those of `dataset_dst`.
-        Destination grid cells outside of the source domain get the value of the
-        nearest source grid cell.
+        Dataset following the pysteps data model, with all variables of
+        `dataset_src` that have a "cell" dimension (the precipitation variable,
+        but also e.g. a quality variable) reprojected onto the grid of
+        `dataset_dst`. The "cell" dimension is replaced by (y, x), e.g.
+        (ens_number, time, y, x). The spatial coordinates, the grid mapping and
+        the projection are those of `dataset_dst`. Scalar coordinates of
+        `dataset_dst` (e.g. the time of a single radar field) are not copied. Destination grid cells outside of the source domain get
+        the value of the nearest source grid cell.
     """
 
     if "cell" not in dataset_src.dims:
@@ -265,38 +266,48 @@ def unstructured2regular(dataset_src, dataset_dst):
         dataset_src["lon"].values, dataset_src["lat"].values
     )
     dataset = (
-        dataset_src.drop_vars(["lon", "lat"])
+        dataset_src.drop_vars(["lon", "lat", "cell"], errors="ignore")
         .assign_coords(x_src=("cell", x_src), y_src=("cell", y_src))
         .set_xindex(["x_src", "y_src"], NDPointIndex)
     )
 
-    # Select the nearest source grid cell of every destination grid cell
-    x_dst, y_dst = xr.broadcast(dataset_dst["x"], dataset_dst["y"])
+    # Select the nearest source grid cell of every destination grid cell. The
+    # non-index coordinates of x and y (e.g. a scalar time) are dropped, since the
+    # indexers would add them to the dataset.
+    x_dst, y_dst = xr.broadcast(
+        dataset_dst["x"].reset_coords(drop=True),
+        dataset_dst["y"].reset_coords(drop=True),
+    )
     dataset = dataset.sel(x_src=x_dst, y_src=y_dst, method="nearest")
     dataset = dataset.drop_vars(["x_src", "y_src"]).transpose(..., "y", "x")
 
-    # Spatial coordinates (x, y, lon, lat and the grid mapping) and projection
-    # of the destination
-    dataset = dataset.assign_coords(
-        {
-            name: coord
-            for name, coord in dataset_dst.coords.items()
-            if set(coord.dims) <= {"y", "x"}
-        }
-    )
-    precip_var = dataset.attrs["precip_var"]
-    precip_attrs = {
-        key: value
-        for key, value in dataset[precip_var].attrs.items()
-        if key != "grid_mapping"
-    }
+    # Spatial coordinates (x, y, lon, lat) and grid mapping of the destination.
+    # Its scalar coordinates are left out, since they would replace the ones of
+    # the source (e.g. a scalar time would replace the forecast times).
     dst_precip_var = dataset_dst.attrs.get("precip_var")
-    if (
-        dst_precip_var in dataset_dst
-        and "grid_mapping" in dataset_dst[dst_precip_var].attrs
-    ):
-        precip_attrs["grid_mapping"] = dataset_dst[dst_precip_var].attrs["grid_mapping"]
-    dataset[precip_var].attrs = precip_attrs
+    grid_mapping = None
+    if dst_precip_var in dataset_dst:
+        grid_mapping = dataset_dst[dst_precip_var].attrs.get("grid_mapping")
+    coords = {
+        name: coord.variable
+        for name, coord in dataset_dst.coords.items()
+        if coord.dims and set(coord.dims) <= {"y", "x"}
+    }
+    if grid_mapping in dataset_dst.variables:
+        coords[grid_mapping] = dataset_dst[grid_mapping].variable
+    dataset = dataset.assign_coords(coords)
+
+    # All the reprojected variables now refer to the grid mapping of the
+    # destination
+    for variable in dataset.data_vars.values():
+        if {"y", "x"} <= set(variable.dims):
+            variable.attrs = {
+                key: value
+                for key, value in variable.attrs.items()
+                if key != "grid_mapping"
+            }
+            if grid_mapping is not None:
+                variable.attrs["grid_mapping"] = grid_mapping
 
     return dataset.assign_attrs(projection=dataset_dst.attrs["projection"])
 
