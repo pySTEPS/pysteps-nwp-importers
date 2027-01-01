@@ -1444,7 +1444,7 @@ wheels = [
 
 [[package]]
 name = "pysteps"
-version = "2.0.0rc3"
+version = "2.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jsmin" },
@@ -1462,7 +1462,29 @@ dependencies = [
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "xarray" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b9/9a/ef0d129a676765edfb5a678a6d17e3ce086a40eb954279d74d9b503d85b6/pysteps-2.0.0rc3.tar.gz", hash = "sha256:45137387013b9c2d72139553cee606a6ec3eba319515094abfc247016e8fe201", size = 716108, upload-time = "2026-11-28T19:46:04.673Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/96/84/6c8a9737710ff56ee459bcf4bc31819f6afe6e28848dacce89feee43a534/pysteps-2.1.0.tar.gz", hash = "sha256:d3b511fdebebb98f29338207eb7ca222c8d0b61f52fc79bf3b89cee5ec9f0920", size = 706396, upload-time = "2026-12-08T11:03:05.958Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2f/71/35cd3e0671ed6e6b0cb740011127784d407be8b3bc5abc754635b0db898f/pysteps-2.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:630e12c59d177c07dec8a3f0cffeb30f87b1fa9a1773fdc0cbee1e5922fb7c49", size = 1848498, upload-time = "2026-12-08T11:02:35.808Z" },
+    { url = "https://files.pythonhosted.org/packages/34/0b/b338891e4a886372707e5e7cc37910a91495c91eeed6cd48a564a1b98421/pysteps-2.1.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:974b6e29c2abb753d237994b29848fab5d2acbdf8a8c1c4c0f6a8db4a39909ec", size = 1901406, upload-time = "2026-12-08T11:02:37.855Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/45/b1025ac6d57992d00da93c7704e9eaa0c367ae8a34167d4ce60e91515f9a/pysteps-2.1.0-cp311-cp311-win32.whl", hash = "sha256:6e8d81254e2ee3cc2dd4f354c372b643054de06b7af7f0a86f3eb33a5c128443", size = 917989, upload-time = "2026-12-08T11:02:39.193Z" },
+    { url = "https://files.pythonhosted.org/packages/a5/dd/e03009f00f0bca0a1a14758279f9094e00bc55bb9465f0b63e91fd7fd90b/pysteps-2.1.0-cp311-cp311-win_amd64.whl", hash = "sha256:12d9fa54e6e19ec2d76953481f0a200fcdda30922dbb06cc14dc46177bbd2d87", size = 936447, upload-time = "2026-12-08T11:02:40.475Z" },
+    { url = "https://files.pythonhosted.org/packages/64/54/32d8f38c78a6ba4da919f53b2a59957d7310a661c3f0b9d72f3b79613579/pysteps-2.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:c9e746a6228133972f9dbe8deb5c3cdcec1a6a424bf02139e296caba6945a0bb", size = 1870222, upload-time = "2026-12-08T11:02:41.745Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/cb/93d01c5b6e8b97103422f12a92a31c303c648fffd429f378683bc37d6d2b/pysteps-2.1.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:6b476b936859d8ee2e287d2fc526b763fc851f024e33f462ca4c45e2021c1eb1", size = 1917762, upload-time = "2026-12-08T11:02:43.256Z" },
+    { url = "https://files.pythonhosted.org/packages/95/0a/ad6ddf9d85d4d7203cd3678595b389498350eaba60958092c78c99357829/pysteps-2.1.0-cp312-cp312-win32.whl", hash = "sha256:a127b6a9aee696ca4e624edbe72a771a62d1a85063d8141d5ae8297839a19b10", size = 919756, upload-time = "2026-12-08T11:02:45.304Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/d5/39d00da07d8e50244b74e947992d8b3db8c1be8492bb4501abc392177a88/pysteps-2.1.0-cp312-cp312-win_amd64.whl", hash = "sha256:9ae6aaf202f78473993151f206f72bf5a0c9081df29cee6d0e908149bbe9db8d", size = 938226, upload-time = "2026-12-08T11:02:46.621Z" },
+    { url = "https://files.pythonhosted.org/packages/33/79/b978582910223c1db557b80e135cbaff3bcfd2f31fca2a2d2ec5380c6ec8/pysteps-2.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:7541dc8a9584388279cee824094d64eee099290d07584c7c14eb3b5955342114", size = 1855419, upload-time = "2026-12-08T11:02:47.927Z" },
+    { url = "https://files.pythonhosted.org/packages/6f/a0/bea737f7d68028debe6a556162b43c1aeab773062504111c8a8ebedc324a/pysteps-2.1.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:4e9d13cbe0185607776e2032b794e5005a82aa669dfbfbf52a6641251f0e4db1", size = 1903460, upload-time = "2026-12-08T11:02:49.287Z" },
+    { url = "https://files.pythonhosted.org/packages/64/0b/8ea9569dbf384ad9bba6c9bef37b3e08d5c1dca93517adc6439857b46c09/pysteps-2.1.0-cp313-cp313-win32.whl", hash = "sha256:5a924bacc3839cbf0a66c111ac773d36a51caa9556b6c61c4aaca7299a91de00", size = 919425, upload-time = "2026-12-08T11:02:50.646Z" },
+    { url = "https://files.pythonhosted.org/packages/58/d1/c5d460cb6acd19ef1f2d33144adb8c4750b3f27111d9b51766d934b10ca0/pysteps-2.1.0-cp313-cp313-win_amd64.whl", hash = "sha256:81fc8b1f71489d1022558923e394ec8730ae2305737b0e69a4d280c19548f680", size = 937470, upload-time = "2026-12-08T11:02:52.362Z" },
+    { url = "https://files.pythonhosted.org/packages/11/0c/6f8097536166cb2d6fefc68efd3a4af949f10d16942bde47864dc2c35107/pysteps-2.1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e8b3218ac3c1d97b428d7ff7e80ddb5fb629dc1fffdc7e344629050ae6022958", size = 1844849, upload-time = "2026-12-08T11:02:53.715Z" },
+    { url = "https://files.pythonhosted.org/packages/87/0c/c4e862d257c1e100a301885f68bdfb1265c4de7ead807baefeaa7f10580b/pysteps-2.1.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:1bcff9d90a4703cb8f5a59b0833d1cc23ed7c420e9524965a6d066608165eaa8", size = 1895474, upload-time = "2026-12-08T11:02:55.758Z" },
+    { url = "https://files.pythonhosted.org/packages/ab/f2/87c63a4bbc8de63b04687a46b4853c770d749f7047012f7c4858f38db3b1/pysteps-2.1.0-cp314-cp314-win32.whl", hash = "sha256:46aee379b157380960ab5087011852fba2ea00d6040e51c8ce198c682a589dcc", size = 918601, upload-time = "2026-12-08T11:02:57.323Z" },
+    { url = "https://files.pythonhosted.org/packages/60/f3/feb72a2c4f4821969283c131bfb48996178b9c85cbd25b8ab25d824b7371/pysteps-2.1.0-cp314-cp314-win_amd64.whl", hash = "sha256:39d91dbd418f1825f79d9197bb5bc103e51e1ace0f9bb01e91d8c6e10a28963e", size = 938107, upload-time = "2026-12-08T11:02:58.746Z" },
+    { url = "https://files.pythonhosted.org/packages/6d/65/4a9028b37c615b7ce7d7a1e0db701d2e765fb7bc8eff273282433eebcf48/pysteps-2.1.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:f0349627fbd9ef3ce72800e6c7f469bcadd8d31fc0becb8a06c8b0a41eb7c05b", size = 1884958, upload-time = "2026-12-08T11:03:00.381Z" },
+    { url = "https://files.pythonhosted.org/packages/67/67/7b1a3ad6da0eacdfebef9fb0aac1d4b53313fde943da51e508b9ee27409f/pysteps-2.1.0-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:d69e7b4a349c3a776af5f92ca8a58c42ccfdf3ff1440f6891dd0a468fae35d2b", size = 1925888, upload-time = "2026-12-08T11:03:02.22Z" },
+    { url = "https://files.pythonhosted.org/packages/b1/48/79ae6aa14013a5641cda50f47f1d0f4c75945d8c00fff4b94d161ff65159/pysteps-2.1.0-cp314-cp314t-win32.whl", hash = "sha256:dd494adfedbb674e98094841a71ed2ced2e5c0e26a6536cde4c64479990c2f37", size = 928745, upload-time = "2026-12-08T11:03:03.517Z" },
+    { url = "https://files.pythonhosted.org/packages/b5/5d/68da0de686c9f3996eb84c00a8a9489794e05a32040328db9238b5435dc6/pysteps-2.1.0-cp314-cp314t-win_amd64.whl", hash = "sha256:5ce5a0a0d963aafbcb9556c7f539c81e2cacf09d838dfce5cf0ed2afc5635f82", size = 945926, upload-time = "2026-12-08T11:03:04.77Z" },
+]
 
 [[package]]
 name = "pysteps-nwp-importers"
